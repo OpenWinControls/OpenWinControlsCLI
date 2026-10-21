@@ -1,3 +1,8 @@
+## 2.10
+
+- Win mini ultra support
+- Enable gamepad buttons for v1 devices back buttons
+
 ## 2.9
 
 - Win max 3 support
