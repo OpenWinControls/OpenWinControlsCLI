@@ -23,7 +23,7 @@
 #include "CMDParser.h"
 #include "../version.h"
 #include "../extern/libOpenWinControls/src/include/HIDUsageIDMap.h"
-#include "../extern/libOpenWinControls/src/include/XinputUsageIDMap.h"
+#include "../extern/libOpenWinControls/src/include/XinputV2UsageIDMap.h"
 
 namespace OWC {
     CMDParser::CMDParser(const int argc, char *argv[]) {
@@ -41,9 +41,7 @@ namespace OWC {
             "  help\n"
             "    Show help\n\n"
             "  keys\n"
-            "    Print supported keyboard[&mouse] mode keys\n\n"
-            "  xkeys\n"
-            "    Print supported xinput mode keys\n\n"
+            "    Print supported keys\n\n"
             "  set option value [..]\n"
             "    Set firmware settings\n"
             "    Example: set du w dl space [..]\n\n"
@@ -236,17 +234,15 @@ namespace OWC {
 
     void CMDParser::showKeys() const {
         std::cout << APP_NAME << " " << APP_VER_MAJOR << "." << APP_VER_MINOR << "\n\n"
-            "Keyboard[&Mouse] mode key values:\n";
+            "Keyboard&Mouse mode:\n";
 
         for (const auto &[code, key]: HIDUsageIDMap)
             std::cout << "  " << key << "\n";
-    }
 
-    void CMDParser::showXKeys() const {
-        std::cout << APP_NAME << " " << APP_VER_MAJOR << "." << APP_VER_MINOR << "\n\n"
-            "Xinput mode key values:\n";
+        std::cout << "\nBack buttons (v1, v2):\n" <<
+            "Xinput mode (v2):\n";
 
-        for (const auto &[code, key]: XinputUsageIDMap)
+        for (const auto &[code, key]: XinputV2UsageIDMap)
             std::cout << "  " << key << "\n";
     }
 
@@ -335,10 +331,6 @@ namespace OWC {
 
         } else if (isArg("keys")) {
             showKeys();
-            return false;
-
-        } else if (isArg("xkeys")) {
-            showXKeys();
             return false;
 
         } else if (isArg("print") || isArg("reset")) {
