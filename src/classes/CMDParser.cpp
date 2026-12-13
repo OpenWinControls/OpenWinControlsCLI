@@ -338,17 +338,14 @@ namespace OWC {
             return true;
 
         } else if (isArg("export") || isArg("import") || isArg("mimport")) {
-            char arg[10] = {0};
+            std::string cmd = argV[0];
 
-            if (argV[0][0] == 'm') {
+            if (cmd.at(0) == 'm') {
                 args.emplace("noflash", 0);
-                std::snprintf(arg, strlen(argV[0]) - sizeof(char), "%s", argV[0] + sizeof(char));
-
-            } else {
-                std::snprintf(arg, strlen(argV[0]), "%s", argV[0]);
+                cmd.erase(0, 1);
             }
 
-            args.emplace(arg, argV[1]);
+            args.emplace(cmd, argV[1]);
             return true;
 
         } else if (isArg("set") || isArg("mset")) {
